@@ -34,25 +34,65 @@ body:active {
 
 
 /* --- Navbar --- */
-.navbar {
-    background-color: #f3f4f1;
+/* Le header et nav.navbar ne doivent prendre AUCUNE place dans le flux :
+   la pill (card_navbar) et l'icône sont en position fixed */
+header {
+    height: 0;
+    overflow: visible;
+    position: relative;
+}
 
+#main-nav {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.navbar {
+    background-color: transparent !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
 }
 
 .card_navbar {
     width: auto;
     position: fixed;
-    top: 0;
+    top: 10px;
     z-index: 1000;
-}
-
-.card_navbar {
     background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(10px);
     border-radius: 35px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     border: 1px solid rgba(0, 0, 0, 0.05);
 }
+
+/* Sur desktop : masquer le menu mobile et la barre burger */
+.nav-links-mobile-group,
+.navbar-mobile-top {
+    display: none !important;
+}
+
+/* Sur mobile : masquer les liens desktop */
+@media (max-width: 768px) {
+    .navbar-desktop-links {
+        display: none !important;
+    }
+    .navbar-mobile-top {
+        display: flex !important;
+    }
+    .nav-links-mobile-group {
+        display: none !important;
+    }
+    .nav-links-mobile-group.is-open {
+        display: flex !important;
+    }
+}
+
 
 .nav-link {
     color: #4a4a4a;
@@ -413,6 +453,7 @@ h1.title {
     opacity: 0.9;
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     margin-bottom: 30px;
+    max-width: 100%;
 }
 
 .signature-container:hover {
@@ -460,7 +501,7 @@ h1.title {
     color: #0051FF;
     position: fixed;
     top: 0;
-    z-index: 1000;
+    z-index: 999;
     margin-left: 50px;
     margin-top: 15px;
     width: 50px;
@@ -482,6 +523,7 @@ h1.title {
     display: flex;
     justify-content: center;
     margin: 0 auto 40px auto;
+    max-width: 100%;
 }
 
 .card_projet:hover {
@@ -552,6 +594,7 @@ h1.title {
 
 .formation-image img {
     width: 380px;
+    max-width: 100%;
     height: auto;
     object-fit: cover;
     border-radius: 20px;
@@ -1071,6 +1114,7 @@ h1.title {
     display: flex;
     justify-content: center;
     margin: 0 auto 40px auto;
+    max-width: 100%;
 }
 
 .container {
@@ -2094,5 +2138,365 @@ footer {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+    }
+}
+
+/* =========================================
+   📱 RESPONSIVE GLOBAL — TABLETTE & MOBILE
+   ========================================= */
+
+/* --- TABLETTE (≤ 1024px) --- */
+@media (max-width: 1024px) {
+    .card_navbar {
+        padding: 10px 18px !important;
+        border-radius: 25px;
+    }
+
+    .nav-link {
+        margin: 0 8px;
+        font-size: 0.9rem;
+    }
+
+    .custom-title {
+        font-size: 3.5rem !important;
+    }
+
+    .signature-container {
+        width: 260px;
+    }
+
+    .title-img {
+        width: 420px;
+        max-width: 90vw;
+    }
+
+    .projet-title-img {
+        width: 300px;
+        max-width: 80vw;
+    }
+
+    .column.is-one-third {
+        width: 50% !important;
+    }
+
+    /* Expériences & Engagements sur tablette : 2 colonnes */
+    .column.is-4 {
+        width: 50% !important;
+    }
+
+    /* Formation : empiler sur tablette aussi */
+    .formation-image img {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    /* Icône signature : recul sur tablette */
+    .icon {
+        margin-left: 24px;
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Carousel flèches : plus de marge */
+    .carousel-arrow.left {
+        left: -15px;
+    }
+    .carousel-arrow.right {
+        right: -15px;
+    }
+}
+
+/* --- MOBILE (≤ 768px) --- */
+@media (max-width: 768px) {
+
+    /* ---- Icône signature fixe : masquée sur mobile (évite superposition avec navbar burger) ---- */
+    .icon {
+        display: none;
+    }
+
+    /* La pill de nav occupe toute la largeur */
+    .card_navbar {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        max-width: 440px;
+        border-radius: 20px;
+        padding: 12px 16px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0;
+    }
+
+    /* Ligne haute : nav links masqués par défaut */
+    .nav-links-mobile-group {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 10px;
+        width: 100%;
+    }
+
+    .nav-links-mobile-group.is-open {
+        display: flex;
+    }
+
+    .nav-link {
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 1rem;
+        text-align: center;
+        display: block;
+    }
+
+    .nav-link:hover {
+        background: rgba(0, 81, 255, 0.06);
+    }
+
+    /* CTA buttons en bas du menu */
+    .navbar-cta-mobile {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        padding-top: 8px;
+        padding-bottom: 2px;
+    }
+
+    .custom-btn {
+        font-size: 0.82rem !important;
+        padding: 8px 12px !important;
+    }
+
+    /* ---- Hero section ---- */
+    #accueil {
+        padding-top: 110px !important;
+    }
+
+    #accueil .columns {
+        flex-direction: column-reverse !important;
+    }
+
+    #accueil .column.is-6,
+    #accueil .column.is-5 {
+        width: 100% !important;
+    }
+
+    #accueil .column.is-offset-1 {
+        margin-left: 0 !important;
+    }
+
+    .bio-content {
+        padding-right: 0 !important;
+        text-align: center;
+    }
+
+    .custom-title {
+        font-size: 2.8rem !important;
+        letter-spacing: -1px !important;
+    }
+
+    .subtitle.is-size-4 {
+        font-size: 1.15rem !important;
+    }
+
+    .signature-container {
+        width: 200px;
+        margin-bottom: 16px;
+    }
+
+    .profile-image-wrapper {
+        max-width: 260px;
+        margin: 0 auto 24px auto;
+    }
+
+    .tags-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .quote-modern p {
+        font-size: 1rem;
+    }
+
+    /* ---- Projets ---- */
+    .projet-title-img {
+        width: 240px;
+        max-width: 70vw;
+        margin-bottom: 20px;
+    }
+
+    .column.is-one-third {
+        width: 100% !important;
+    }
+
+    .project-card {
+        height: 380px;
+    }
+
+    /* ---- Titres de sections ---- */
+    .title-img {
+        width: 260px;
+        max-width: 80vw;
+        margin-bottom: 24px;
+    }
+
+    /* ---- Formations ---- */
+    .formation-row,
+    .formation-row.reverse {
+        flex-direction: column !important;
+        gap: 20px;
+        margin-bottom: 40px;
+        padding: 0 8px;
+    }
+
+    .formation-image img {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .formation-card {
+        padding: 22px 18px;
+        max-width: 100%;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---- Expériences & Engagements : 1 colonne ---- */
+    .column.is-4 {
+        width: 100% !important;
+    }
+
+    .card-experience {
+        min-height: auto;
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .experience-header .title {
+        font-size: 1.4rem;
+    }
+
+    /* ---- Compétences carousel ---- */
+    .carousel-item-skill {
+        width: 200px;
+    }
+
+    .carousel-arrow {
+        display: none;
+    }
+
+    /* ---- Contact bento ---- */
+    .contact-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-tile {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* ---- Footer ---- */
+    .calltoaction {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    footer {
+        margin-bottom: 30px;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    /* ---- Engagement frameless ---- */
+    .engagement-frameless-visual {
+        width: 110px;
+        height: 110px;
+        font-size: 3rem;
+    }
+
+    .engagement-frameless-title {
+        font-size: 1.5rem;
+    }
+
+    /* ---- Modales ---- */
+    .project-modal {
+        max-height: 95vh;
+        border-radius: 20px 20px 16px 16px;
+    }
+
+    .modal-hero {
+        height: 220px;
+    }
+}
+
+/* --- TRÈS PETIT MOBILE (≤ 480px) --- */
+@media (max-width: 480px) {
+    .custom-title {
+        font-size: 2.2rem !important;
+    }
+
+    .subtitle.is-size-4 {
+        font-size: 1rem !important;
+    }
+
+    .projet-title-img {
+        width: 190px;
+    }
+
+    .title-img {
+        width: 200px;
+    }
+
+    .project-card {
+        height: 300px;
+    }
+
+    .card_navbar {
+        top: 8px;
+        width: calc(100% - 20px);
+    }
+
+    .profile-image-wrapper {
+        max-width: 220px;
+    }
+
+    /* Carousel encore plus compact */
+    .carousel-item-skill {
+        width: 170px;
+    }
+
+    /* Contact bento padding réduit */
+    .contact-bento-tile {
+        padding: 22px 18px;
+    }
+
+    /* Engagement : titre plus petit */
+    .engagement-frameless-title {
+        font-size: 1.3rem;
+    }
+
+    .engagement-frameless-desc {
+        font-size: 1rem;
+    }
+
+    /* Réduction marges de sections */
+    .section {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
     }
 }

@@ -21,18 +21,43 @@
         <figure class="icon">
             <img src="img/signature.svg" alt="petit logo">
         </figure>
-        <nav class="navbar is-flex is-justify-content-center mt-5">
-            <div class="card_navbar is-flex is-align-items-center px-5 py-4 mt-2">
-                <a class="nav-link" href="#accueil">Accueil</a>
-                <a class="nav-link" href="#projets">Projets</a>
-                <a class="nav-link" href="#formation">Formation</a>
-                <a class="nav-link" href="#moi">Moi</a>
+        <nav class="navbar is-flex is-justify-content-center mt-5" id="main-nav">
+            <div class="card_navbar is-flex is-align-items-center px-5 py-4 mt-2" id="navbar-pill">
+                <!-- Ligne desktop : liens + CTA -->
+                <div class="navbar-desktop-links is-flex is-align-items-center" id="navbar-desktop-links">
+                    <a class="nav-link" href="#accueil">Accueil</a>
+                    <a class="nav-link" href="#projets">Projets</a>
+                    <a class="nav-link" href="#formation">Formation</a>
+                    <a class="nav-link" href="#moi">Moi</a>
+                    <div class="is-flex ml-3">
+                        <a class="button custom-btn primary mr-3" href="#mecontacter">Me Contacter</a>
+                        <a href="img/CV_EvaBriffaut.pdf" download class="button custom-btn outline">
+                            <i class="fa-solid fa-download mr-2"></i> CV
+                        </a>
+                    </div>
+                </div>
 
-                <div class="is-flex ml-3">
-                    <a class="button custom-btn primary mr-3" href="#mecontacter">Me Contacter</a>
-                    <a href="img/CV_EvaBriffaut.pdf" download class="button custom-btn outline">
-                        <i class="fa-solid fa-download mr-2"></i> CV
-                    </a>
+                <!-- Ligne mobile : brand + burger -->
+                <div class="navbar-mobile-top" id="navbar-mobile-top"
+                    style="display:none;width:100%;justify-content:space-between;align-items:center;">
+                    <span style="font-weight:800;color:#0051FF;font-size:1rem;">Eva Briffaut</span>
+                    <button class="navbar-burger-btn" id="navbar-burger" aria-label="Menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars" id="burger-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Menu déroulant mobile -->
+                <div class="nav-links-mobile-group" id="mobile-menu">
+                    <a class="nav-link" href="#accueil">Accueil</a>
+                    <a class="nav-link" href="#projets">Projets</a>
+                    <a class="nav-link" href="#formation">Formation</a>
+                    <a class="nav-link" href="#moi">Moi</a>
+                    <div class="navbar-cta-mobile">
+                        <a class="button custom-btn primary" href="#mecontacter">Me Contacter</a>
+                        <a href="img/CV_EvaBriffaut.pdf" download class="button custom-btn outline">
+                            <i class="fa-solid fa-download mr-2"></i> CV
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -1011,90 +1036,142 @@
         </p>
     </footer>
 
-</body>
+    <script>
+        // ---- Hamburger Menu Mobile ----
+        (function () {
+            function handleNavbarResize() {
+                var desktopLinks = document.getElementById('navbar-desktop-links');
+                var mobileTop = document.getElementById('navbar-mobile-top');
+                var pill = document.getElementById('navbar-pill');
+                if (window.innerWidth <= 768) {
+                    if (desktopLinks) desktopLinks.style.display = 'none';
+                    if (mobileTop) mobileTop.style.display = 'flex';
+                    if (pill) {
+                        pill.classList.remove('is-flex', 'is-align-items-center');
+                    }
+                } else {
+                    if (desktopLinks) desktopLinks.style.display = 'flex';
+                    if (mobileTop) mobileTop.style.display = 'none';
+                    var mobileMenu = document.getElementById('mobile-menu');
+                    if (mobileMenu) mobileMenu.classList.remove('is-open');
+                    if (pill) {
+                        pill.classList.add('is-flex', 'is-align-items-center');
+                    }
+                }
+            }
 
-<script>
-    // ---- Gestion des modales projets ----
-    function openModal(id) {
-        const modal = document.getElementById(id);
-        if (!modal) return;
-        modal.classList.add('is-active');
-        document.body.style.overflow = 'hidden';
-        // Focus trap
-        setTimeout(() => {
-            const closeBtn = modal.querySelector('.modal-close-btn');
-            if (closeBtn) closeBtn.focus();
-        }, 100);
-    }
+            document.addEventListener('DOMContentLoaded', function () {
+                handleNavbarResize();
+                window.addEventListener('resize', handleNavbarResize);
 
-    function closeModal(id) {
-        const modal = document.getElementById(id);
-        if (!modal) return;
-        modal.classList.remove('is-active');
-        document.body.style.overflow = '';
-    }
+                var burger = document.getElementById('navbar-burger');
+                var mobileMenu = document.getElementById('mobile-menu');
+                var burgerIcon = document.getElementById('burger-icon');
 
-    function closeModalOnOverlay(event, overlay) {
-        if (event.target === overlay) {
-            overlay.classList.remove('is-active');
+                if (burger && mobileMenu) {
+                    burger.addEventListener('click', function () {
+                        var isOpen = mobileMenu.classList.toggle('is-open');
+                        burger.setAttribute('aria-expanded', isOpen);
+                        if (isOpen) {
+                            burgerIcon.classList.remove('fa-bars');
+                            burgerIcon.classList.add('fa-xmark');
+                        } else {
+                            burgerIcon.classList.remove('fa-xmark');
+                            burgerIcon.classList.add('fa-bars');
+                        }
+                    });
+
+                    // Fermer le menu au clic sur un lien
+                    mobileMenu.querySelectorAll('.nav-link, .custom-btn').forEach(function (link) {
+                        link.addEventListener('click', function () {
+                            mobileMenu.classList.remove('is-open');
+                            burger.setAttribute('aria-expanded', 'false');
+                            burgerIcon.classList.remove('fa-xmark');
+                            burgerIcon.classList.add('fa-bars');
+                        });
+                    });
+                }
+            });
+        })();
+
+        // ---- Gestion des modales projets ----
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('is-active');
+            document.body.style.overflow = 'hidden';
+            // Focus trap
+            setTimeout(() => {
+                const closeBtn = modal.querySelector('.modal-close-btn');
+                if (closeBtn) closeBtn.focus();
+            }, 100);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('is-active');
             document.body.style.overflow = '';
         }
-    }
 
-    // Fermer avec la touche Escape
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            document.querySelectorAll('.project-modal-overlay.is-active').forEach(m => {
-                m.classList.remove('is-active');
+        function closeModalOnOverlay(event, overlay) {
+            if (event.target === overlay) {
+                overlay.classList.remove('is-active');
                 document.body.style.overflow = '';
-            });
+            }
         }
-    });
 
-    // Accessibilité : ouvrir la modale avec Entrée/Espace sur les cartes
-    document.querySelectorAll('.project-card[role="button"]').forEach(card => {
-        card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                card.click();
+        // Fermer avec la touche Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.project-modal-overlay.is-active').forEach(m => {
+                    m.classList.remove('is-active');
+                    document.body.style.overflow = '';
+                });
             }
         });
-    });
 
-    const cursor = document.querySelector('.custom-cursor');
-    document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-    });
-    const typewriter = document.getElementById('typewriter');
-    const words = ['Animatrice', 'Graphiste', 'Monteuse vidéo', 'Codeuse (parfois)'];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+        // Accessibilité : ouvrir la modale avec Entrée/Espace sur les cartes
+        document.querySelectorAll('.project-card[role="button"]').forEach(card => {
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
 
-    function type() {
-        const currentWord = words[wordIndex];
+        const typewriter = document.getElementById('typewriter');
+        const words = ['Animatrice', 'Graphiste', 'Monteuse vidéo', 'Codeuse (parfois)'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
 
-        if (isDeleting) {
-            typewriter.textContent = currentWord.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            typewriter.textContent = currentWord.substring(0, charIndex + 1);
-            charIndex++;
+        function type() {
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                typewriter.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriter.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            let typeSpeed = isDeleting ? 50 : 150;
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
         }
-        let typeSpeed = isDeleting ? 50 : 150;
-        if (!isDeleting && charIndex === currentWord.length) {
-            isDeleting = true;
-            typeSpeed = 2000;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            typeSpeed = 500;
-        }
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
 
-        setTimeout(type, typeSpeed);
-    }
-    document.addEventListener('DOMContentLoaded', type);
-</script>
+</body>
 
 </html>
