@@ -70,15 +70,19 @@
         <section id="accueil" class="section pb-0">
             <div class="container py-2">
                 <div class="is-flex is-justify-content-center">
-                    <figure class="image signature-container">
-                        <img decoding="async" src="img/signature.svg" alt="Eva Briffaut Signature" />
+                    <figure class="image signature-container" id="logo3d">
+                        <div class="logo3d-stage" id="logo3dStage">
+                            <img decoding="async" src="img/logo-3d.svg" alt="Logo Eva Briffaut" width="1926" height="1305" />
+                        </div>
                     </figure>
                 </div>
 
                 <div class="columns is-vcentered is-variable is-8">
                     <div class="column is-6">
                         <div class="bio-content pr-5">
-                            <h1 class="title is-size-1 custom-title mb-2">Eva Briffaut</h1>
+                            <h1 class="hero-logo mb-5">
+                                <img src="img/logo-eva.svg" alt="Eva Briffaut" width="379" height="174" fetchpriority="high" draggable="false" />
+                            </h1>
 
                             <p class="subtitle is-size-4 has-text-weight-light mb-6">
                                 Étudiante en <span class="highlight">BUT MMI</span> &
@@ -121,8 +125,9 @@
             </div>
         </section>
 
+        <div class="section-divider"></div>
 
-        <section class="pt-6 mt-6" id="projets">
+        <section class="page-section" id="projets">
             <div class="mb-3 mt-3 has-text-centered">
                 <img loading="lazy" decoding="async" src="img/projet.svg" alt="Mes Projets" class="projet-title-img">
             </div>
@@ -293,17 +298,18 @@
             </div>
         </section>
 
-        <div class="section-divider mb-6 mt-6"></div>
+        <div class="section-divider"></div>
 
-        <section class="section pt-6 mt-6" id="formation">
+        <section class="section page-section" id="formation">
             <div>
                 <img loading="lazy" decoding="async" src="img/Formations.svg" alt="Mes Formations" class="title-img">
             </div>
 
-            <div class="container">
+            <div class="container timeline" id="timeline">
+                <div class="tl-line" aria-hidden="true"><span id="tlFill"></span></div>
                 <div class="formation-row" data-aos="fade-up">
                     <div class="formation-image">
-                        <img loading="lazy" decoding="async" src="img/bafa.svg" alt="BAFA" />
+                        <img class="photo-sticker" loading="lazy" decoding="async" src="img/animation.jpg" alt="Eva et une collègue animatrice devant un groupe d'enfants, au centre équestre" width="1400" height="735" />
                     </div>
                     <div class="formation-card">
                         <div class="card-inner">
@@ -317,7 +323,7 @@
                             <div class="skills-grid">
                                 <span><i class="dot"></i> <b>Approfondissement :</b> accueil inclusif des enfants en
                                     situation de handicap en ACM</span>
-                                <span><i class="dot"></i> Attente de validation du jury</span>
+                                <span><i class="dot"></i> <b>Formation initiale de formateur</b></span>
                             </div>
                         </div>
                     </div>
@@ -325,7 +331,7 @@
 
                 <div class="formation-row reverse" data-aos="fade-up">
                     <div class="formation-image">
-                        <img loading="lazy" decoding="async" src="img/iut.svg" alt="IUT Lannion" />
+                        <img class="photo-sticker" loading="lazy" decoding="async" src="img/iut-vr.jpg" alt="Étudiantes de l'IUT de Lannion testant des casques de réalité virtuelle en cours" width="1200" height="1200" />
                     </div>
                     <div class="formation-card mmi-highlight">
                         <div class="card-inner expandable">
@@ -349,7 +355,7 @@
 
                 <div class="formation-row" data-aos="fade-up">
                     <div class="formation-image">
-                        <img loading="lazy" decoding="async" src="img/Psc1.svg" alt="PSC1" />
+                        <img class="photo-sticker sticker-art" loading="lazy" decoding="async" src="img/Psc1.svg" alt="PSC1" width="533" height="393" />
                     </div>
                     <div class="formation-card">
                         <div class="card-inner">
@@ -381,15 +387,15 @@
                         </div>
                     </div>
                     <div class="formation-image">
-                        <img loading="lazy" decoding="async" src="img/lba.svg" alt="PSC1" />
+                        <img class="photo-sticker" loading="lazy" decoding="async" src="img/bac.jpg" alt="Eva avec son diplôme du baccalauréat général" width="1158" height="1200" />
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="section-divider mb-6 mt-6"></div>
+        <div class="section-divider"></div>
 
-        <section id='experience' class="pt-6 mt-6" id="moi">
+        <section id="moi" class="page-section">
             <div>
                 <img loading="lazy" decoding="async" src="img/experience.svg" alt="Mes Expériences" class="title-img">
             </div>
@@ -397,11 +403,35 @@
                 <div class="columns is-multiline is-centered mt-3">
                     <div class="column is-4">
                         <div class="card card-experience featured">
+                            <img class="colo-sticker s1" loading="lazy" decoding="async" src="img/colo-ucpa.jpg" alt="Rassemblement des enfants et de l'équipe d'animation sous les arbres, au centre UCPA du Chesnoy" width="1000" height="760" />
                             <div class="card-content">
                                 <div class="experience-header has-text-centered mb-5 pt-4">
-                                    <div class="icon-floating-badge">
-                                        <i class="fa-solid fa-campground fa-3x"></i>
+                                    <div class="mb-3">
+                                        <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
+                                            style="border: 1px solid #efefef;">Juillet 2026</span>
                                     </div>
+                                    <h3 class="title mt-2">Animatrice de colonie</h3>
+                                    <p class="subtitle is-6 has-text-grey-light mb-0">UCPA, Le Chesnoy</p>
+                                </div>
+                                <div class="content">
+                                    <p class="is-size-5 mb-4">Animatrice en colonie de vacances avec l'UCPA, pendant
+                                        <span class="text-highlight">3 semaines</span> en centre en dur, auprès
+                                        d'enfants de <span class="text-highlight">6 à 11 ans</span>.</p>
+                                    <div class="tags is-justify-content-center">
+                                        <span class="tag is-info is-light">Animation</span>
+                                        <span class="tag is-info is-light">Vie collective</span>
+                                        <span class="tag is-info is-light">Esprit d'équipe</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-4">
+                        <div class="card card-experience featured">
+                            <img class="colo-sticker s2" loading="lazy" decoding="async" src="img/colo-igesa.jpg" alt="Veillée autour d'un feu et de tentes, en colonie de vacances dans les Vosges" width="1000" height="760" />
+                            <div class="card-content">
+                                <div class="experience-header has-text-centered mb-5 pt-4">
                                     <div class="mb-3">
                                         <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
                                             style="border: 1px solid #efefef;">Juillet 2025</span>
@@ -425,11 +455,9 @@
 
                     <div class="column is-4">
                         <div class="card card-experience featured">
+                            <img class="colo-sticker s3" loading="lazy" decoding="async" src="img/colo-ski.jpg" alt="Groupe de skieurs en séjour ski, au sommet des pistes avec vue sur les Alpes" width="1000" height="625" />
                             <div class="card-content">
                                 <div class="experience-header has-text-centered mb-5 pt-4">
-                                    <div class="icon-floating-badge">
-                                        <i class="fa-solid fa-person-skiing fa-3x"></i>
-                                    </div>
                                     <div class="mb-3">
                                         <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
                                             style="border: 1px solid #efefef;">Févr. 2025</span>
@@ -449,335 +477,80 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="column is-4">
-                        <div class="card card-experience featured">
-                            <div class="card-content">
-                                <div class="experience-header has-text-centered mb-5 pt-4">
-                                    <div class="icon-floating-badge">
-                                        <i class="fa-solid fa-magnifying-glass fa-3x"></i>
-                                    </div>
-                                    <div class="mb-3">
-                                        <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
-                                            style="border: 1px solid #efefef;">Déc. 2020</span>
-                                    </div>
-                                    <h3 class="title mt-2">Stage de troisième</h3>
-                                    <p class="subtitle is-6 has-text-grey-light mb-0">Gisacum, Vieil-Évreux</p>
-                                </div>
-                                <div class="content">
-                                    <p class="is-size-5 mb-4">Analyse et manipulation minutieuse de <span
-                                            class="text-highlight">vestiges antiques</span> pour décoder les secrets du
-                                        passé.</p>
-                                    <div class="tags is-justify-content-center">
-                                        <span class="tag is-info is-light">Rigueur scientifique</span>
-                                        <span class="tag is-info is-light">Analyse minutieuse</span>
-                                        <span class="tag is-info is-light">Curiosité historique</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <section class="section pt-3 mt-3" id="competences">
+            <div class="section-divider"></div>
+
+            <section class="section page-section" id="competences">
                 <div class="container">
                     <div class="has-text-centered">
                         <img loading="lazy" decoding="async" src="img/competences.svg" alt="Mes Compétences" class="title-img mb-3">
                     </div>
 
-                    <!-- Compétences Carrousel Infini Manuel -->
-                    <div class="skills-carousel-wrapper mt-4 mb-6">
-                        <button class="carousel-arrow left" onclick="scrollSkillsCarousel(-300)"
-                            aria-label="Défiler à gauche">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-
-                        <div class="skills-carousel-container" id="manual-skills-container">
-                            <div class="skills-carousel-track" id="infinite-skills-track">
-
-                                <!-- 1. Audiovisuel -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-film"></i></div>
-                                        <h3>Audiovisuel</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">DaVinci Resolve</span>
-                                            <span class="tag">Audacity</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 2. Créativité -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-lightbulb"></i></div>
-                                        <h3>Créativité</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Idéation</span>
-                                            <span class="tag soft-tag-alt">Conception</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 3. Graphisme -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i>
-                                        </div>
-                                        <h3>Graphisme</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">Adobe CC</span>
-                                            <span class="tag">Affinity</span>
-                                            <span class="tag">Figma</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 4. Communication -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-comments"></i></div>
-                                        <h3>Communication</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Orale</span>
-                                            <span class="tag soft-tag-alt">Écrite</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 5. Dév Web -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-code"></i></div>
-                                        <h3>Dév Web</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">HTML/CSS</span>
-                                            <span class="tag">JS / Bulma</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 6. Collaboration -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-users"></i></div>
-                                        <h3>Collaboration</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Esprit d'équipe</span>
-                                            <span class="tag soft-tag-alt">Entraide</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 7. Marketing -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-bullseye"></i></div>
-                                        <h3>Marketing</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">Stratégie</span>
-                                            <span class="tag">Réseaux</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 8. Autonomie -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-user-gear"></i></div>
-                                        <h3>Autonomie</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Proactivité</span>
-                                            <span class="tag soft-tag-alt">Initiative</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 9. Projet -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-list-check"></i></div>
-                                        <h3>Projet</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">Notion</span>
-                                            <span class="tag">Cahier Charges</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 10. Organisation -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-calendar-check"></i></div>
-                                        <h3>Organisation</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Méthode</span>
-                                            <span class="tag soft-tag-alt">Rigueur</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 11. Animation -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-campground"></i></div>
-                                        <h3>Animation</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag">BAFA</span>
-                                            <span class="tag">Groupe</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 12. Esprit Critique -->
-                                <div class="carousel-item-skill">
-                                    <div class="skill-card-uniform">
-                                        <div class="skill-icon-wrapper"><i class="fa-solid fa-brain"></i></div>
-                                        <h3>Esprit Critique</h3>
-                                        <div class="skill-tags-bottom">
-                                            <span class="tag soft-tag-alt">Analyse</span>
-                                            <span class="tag soft-tag-alt">Recul</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <button class="carousel-arrow right" onclick="scrollSkillsCarousel(300)"
-                            aria-label="Défiler à droite">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
+                    <div class="sk-cols">
+                    <!-- Compétences professionnelles -->
+                    <div class="sk-col">
+                    <h3 class="sk-col-title">Professionnelles</h3>
+                    <div class="sk-bento">
+                        <article class="sk-card sk-lg c1">
+                            <div class="sk-ico"><i class="fa-solid fa-film"></i></div>
+                            <div class="sk-text"><h4>Audiovisuel</h4>
+                            <div class="sk-chips"><span>Montage</span><span>Cadrage</span><span>Son</span></div></div>
+                        </article>
+                        <article class="sk-card sk-lg c2">
+                            <div class="sk-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div class="sk-text"><h4>Graphisme</h4>
+                            <div class="sk-chips"><span>Illustrator</span><span>Affinity</span><span>Figma</span></div></div>
+                        </article>
+                        <article class="sk-card c3">
+                            <div class="sk-ico"><i class="fa-solid fa-code"></i></div>
+                            <div class="sk-text"><h4>Web</h4>
+                            <div class="sk-chips"><span>HTML</span><span>CSS</span></div></div>
+                        </article>
+                        <article class="sk-card c4">
+                            <div class="sk-ico"><i class="fa-solid fa-bullhorn"></i></div>
+                            <div class="sk-text"><h4>Communication</h4></div>
+                        </article>
+                        <article class="sk-card c5">
+                            <div class="sk-ico"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="sk-text"><h4>Gestion de projet</h4></div>
+                        </article>
+                    </div>
                     </div>
 
-                    <script>
-                        document.addEventListener("DOMContentLoaded", function () {
-                            const track = document.getElementById('infinite-skills-track');
-                            const container = document.getElementById('manual-skills-container');
+                    <!-- Compétences personnelles -->
+                    <div class="sk-col">
+                    <h3 class="sk-col-title">Personnelles</h3>
+                    <div class="sk-soft">
+                        <span style="--r:-2deg">Créativité</span>
+                        <span style="--r:1.5deg">Esprit d'équipe</span>
+                        <span style="--r:-1deg">Polyvalence</span>
+                        <span style="--r:2deg">Autonomie</span>
+                        <span style="--r:-1.5deg">Organisation</span>
+                    </div>
 
-                            if (track && container) {
-                                const originalItems = Array.from(track.children);
-
-                                // Dupliquer les compétences 5 fois pour donner l'impression d'infini
-                                for (let i = 0; i < 5; i++) {
-                                    originalItems.forEach(item => {
-                                        track.appendChild(item.cloneNode(true));
-                                    });
-                                }
-
-                                // Centrer le scroll au milieu une fois chargé pour pouvoir défiler à gauche ou à droite tout de suite
-                                setTimeout(() => {
-                                    const totalWidth = container.scrollWidth;
-                                    container.scrollLeft = totalWidth / 3;
-                                }, 100);
-
-                                // Logique de scroll en boucle invisible (si on approche des bords)
-                                container.addEventListener('scroll', () => {
-                                    const maxScroll = container.scrollWidth - container.clientWidth;
-
-                                    if (container.scrollLeft >= maxScroll - 50) {
-                                        // On atteint la fin, retour au milieu en désactivant temporairement l'animation
-                                        container.style.scrollBehavior = 'auto';
-                                        container.scrollLeft = maxScroll / 2;
-                                        container.style.scrollBehavior = 'smooth';
-                                    } else if (container.scrollLeft <= 50) {
-                                        // On atteint le début, retour au milieu
-                                        container.style.scrollBehavior = 'auto';
-                                        container.scrollLeft = maxScroll / 2;
-                                        container.style.scrollBehavior = 'smooth';
-                                    }
-                                });
-                            }
-                        });
-
-                        function scrollSkillsCarousel(amount) {
-                            const container = document.getElementById('manual-skills-container');
-                            if (container) {
-                                container.scrollBy({ left: amount, behavior: 'smooth' });
-                            }
-                        }
-                    </script>
+                    <h3 class="sk-col-title sk-sub">Langues</h3>
+                    <div class="sk-langs">
+                        <div class="sk-lang">
+                            <div class="sk-lang-top"><b>Anglais</b><em>B2 / C1</em></div>
+                            <div class="sk-level" aria-label="Niveau B2 à C1"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i></div>
+                        </div>
+                        <div class="sk-lang">
+                            <div class="sk-lang-top"><b>Espagnol</b><em>A2 / B1</em></div>
+                            <div class="sk-level" aria-label="Niveau A2 à B1"><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+                        </div>
+                    </div>
+                    </div>
+                    </div>
                 </div>
             </section>
             </div>
         </section>
 
+        <div class="section-divider"></div>
 
-        <section id="engagement" class="section pt-3 mt-3">
-            <div class="has-text-centered">
-                <img loading="lazy" decoding="async" src="img/engagement.svg" alt="Mes Compétences" class="title-img mb-3">
-            </div>
-            <div class="container mb-3">
-                <div class="columns is-multiline is-centered mt-3">
-
-                    <!-- Engagement 1: MMI Wave -->
-                    <div class="column is-4">
-                        <div class="card card-experience featured">
-                            <div class="card-content">
-                                <div class="experience-header has-text-centered mb-5 pt-4">
-                                    <div class="icon-floating-badge">
-                                        <img loading="lazy" decoding="async" src="img/Stickers_Logo_MMI.png" alt="MMI Wave"
-                                            style="width:55px;height:55px;object-fit:contain;border-radius:12px;" />
-                                    </div>
-                                    <div class="mb-3">
-                                        <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
-                                            style="border: 1px solid #efefef;">2024 — 2025</span>
-                                    </div>
-                                    <h3 class="title mt-2">MMI WAVE</h3>
-                                    <p class="subtitle is-6 has-text-grey-light mb-0">Association étudiante</p>
-                                </div>
-                                <div class="content">
-                                    <p class="is-size-5 mb-4">Graphiste de l'asso, je traduis l'énergie du collectif en
-                                        <span class="text-highlight">visuels percutants</span> et projets caritatifs.
-                                    </p>
-                                    <div class="tags is-justify-content-center">
-                                        <span class="tag is-info is-light">Direction artistique</span>
-                                        <span class="tag is-info is-light">Synergie d'équipe</span>
-                                        <span class="tag is-info is-light">Impact social</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Engagement 2: Handball -->
-                    <div class="column is-4">
-                        <div class="card card-experience featured">
-                            <div class="card-content">
-                                <div class="experience-header has-text-centered mb-5 pt-4">
-                                    <div class="icon-floating-badge">
-                                        <i class="fa-solid fa-trophy fa-3x"></i>
-                                    </div>
-                                    <div class="mb-3">
-                                        <span class="tag is-rounded is-white has-text-grey-darker has-text-weight-bold"
-                                            style="border: 1px solid #efefef;">2012 — 2022</span>
-                                    </div>
-                                    <h3 class="title mt-2">Handball</h3>
-                                    <p class="subtitle is-6 has-text-grey-light mb-0">Sport collectif — 10 ans</p>
-                                </div>
-                                <div class="content">
-                                    <p class="is-size-5 mb-4">10 ans sur le parquet, ma <span
-                                            class="text-highlight">discipline de fer</span>. Arbitrage et gestion de la
-                                        <span class="text-highlight">pression du match</span>.
-                                    </p>
-                                    <div class="tags is-justify-content-center">
-                                        <span class="tag is-info is-light">Résilience mentale</span>
-                                        <span class="tag is-info is-light">Leadership</span>
-                                        <span class="tag is-info is-light">Sang-froid</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider mb-6 mt-6"></div>
-
-        <section class="section pt-6 mt-6" id="mecontacter">
+        <section class="section page-section" id="mecontacter">
             <div class="container">
                 <div class="has-text-centered">
                     <img loading="lazy" decoding="async" src="img/contact.svg" alt="Mes Compétences" class="title-img mb-3">
@@ -861,6 +634,10 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-palette"></i> Graphisme</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
                     <span class="modal-date"><i class="fa-regular fa-calendar"></i> Décembre 2025</span>
@@ -892,6 +669,10 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-code"></i> UX-UI/Développement Web</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
                     <span class="modal-date"><i class="fa-regular fa-calendar"></i> Sep – Déc 2025</span>
@@ -923,6 +704,10 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-palette"></i> Graphisme</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
                     <span class="modal-date"><i class="fa-regular fa-calendar"></i> Mai 2026</span>
@@ -951,6 +736,10 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-bullhorn"></i> Communication</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
                     <span class="modal-date"><i class="fa-regular fa-calendar"></i> Mars 2026</span>
@@ -979,6 +768,10 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-magnifying-glass"></i> Analyse</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
                     <span class="modal-date"><i class="fa-regular fa-calendar"></i> Oct – Déc 2024</span>
@@ -1013,15 +806,19 @@
                     <span class="modal-category-badge"><i class="fa-solid fa-film"></i> Audiovisuel</span>
                 </div>
             </div>
+            <!-- PHOTOS DU PROJET : ajoute ici tes images (une ligne par photo), elles apparaîtront
+                 automatiquement dans une mosaïque sous la description. Exemple :
+                 <img src="img/projets/nom-du-projet/photo1.jpg" alt="Description de la photo"> -->
+            <div class="modal-gallery" hidden></div>
             <div class="modal-body">
                 <div class="modal-meta">
-                    <span class="modal-date"><i class="fa-regular fa-calendar"></i> Oct – Déc 2024</span>
+                    <span class="modal-date"><i class="fa-regular fa-calendar"></i> Avr – Juin 2026</span>
                     <span class="modal-type">Stage</span>
                 </div>
                 <h2 class="modal-title" id="modal-saria-title">SARIA</h2>
                 <p class="modal-description">Affiches, kakémono ou encore post LinkedIn réalisés dans le cadre de mon
                     stage
-                    (de deuxième année de MMI) chez SARIA. <br> <b>! Stage encore en cours !</b></p>
+                    (de deuxième année de MMI) chez SARIA.</p>
                 <div class="modal-tags-section">
                     <span class="modal-tag"><i class="fa-brands fa-figma"></i> Figma</span>
                     <span class="modal-tag"><i class="fa-solid fa-palette"></i>
@@ -1029,6 +826,15 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- Visionneuse plein écran des photos de projet -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en grand" hidden>
+        <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Photo précédente"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="lbImg" alt="">
+        <button class="lb-btn lb-next" id="lbNext" aria-label="Photo suivante"><i class="fa-solid fa-chevron-right"></i></button>
+        <p class="lb-count" id="lbCount"></p>
     </div>
 
     <footer>
@@ -1040,6 +846,113 @@
     </footer>
 
     <script>
+        // ---- Timeline formation ----
+        (function () {
+            var tl = document.getElementById('timeline'), fill = document.getElementById('tlFill');
+            if (!tl) return;
+            var rows = tl.querySelectorAll('.formation-row');
+            function update() {
+                var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+                var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+                fill.style.height = (p * 100) + '%';
+                rows.forEach(function (row) {
+                    var rr = row.getBoundingClientRect();
+                    row.classList.toggle('tl-active', rr.top + rr.height / 2 < mid);
+                });
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+
+        // ---- Photos des projets (mosaïque + visionneuse) ----
+        (function () {
+            var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+            var lbSlides = [], lbIndex = 0;
+            function lbShow(i) {
+                lbIndex = (i + lbSlides.length) % lbSlides.length;
+                lbImg.src = lbSlides[lbIndex].src; lbImg.alt = lbSlides[lbIndex].alt;
+                lbCount.textContent = (lbIndex + 1) + ' / ' + lbSlides.length;
+            }
+            function lbOpen(slides, i) { lbSlides = slides; lb.hidden = false; document.body.classList.add('lb-open'); lbShow(i); }
+            function lbClose() { lb.hidden = true; document.body.classList.remove('lb-open'); }
+            document.getElementById('lbClose').addEventListener('click', lbClose);
+            document.getElementById('lbPrev').addEventListener('click', function () { lbShow(lbIndex - 1); });
+            document.getElementById('lbNext').addEventListener('click', function () { lbShow(lbIndex + 1); });
+            lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+            var tx = 0;
+            lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+            lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) lbShow(lbIndex + (d < 0 ? 1 : -1)); });
+            document.addEventListener('keydown', function (e) {
+                if (!lb.hidden) {
+                    if (e.key === 'Escape') { e.stopImmediatePropagation(); lbClose(); }
+                    else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+                    else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+                    return;
+                }
+            }, true);
+
+            document.querySelectorAll('.project-modal-overlay').forEach(function (modal) {
+                var extra = [].slice.call(modal.querySelectorAll('.modal-gallery img'));
+                var hero = modal.querySelector('.modal-hero-img');
+                if (!hero) return;
+                var slides = extra.map(function (im) { return { src: im.getAttribute('src'), alt: im.alt || hero.alt }; });
+                var all = [{ src: hero.getAttribute('src'), alt: hero.alt }].concat(slides);
+                modal.querySelector('.modal-hero').classList.add('zoomable');
+                hero.addEventListener('click', function () { lbOpen(all, 0); });
+                if (!slides.length) return;
+                // mosaïque de photos visible directement dans l'encadré
+                var title = document.createElement('h3'); title.className = 'photos-title'; title.textContent = 'En images';
+                var grid = document.createElement('div'); grid.className = 'photo-grid n' + Math.min(slides.length, 6);
+                slides.forEach(function (sl, i) {
+                    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Agrandir la photo ' + (i + 1));
+                    var im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.src = sl.src; im.alt = sl.alt;
+                    b.appendChild(im); b.addEventListener('click', function () { lbOpen(all, i + 1); });
+                    grid.appendChild(b);
+                });
+                var body = modal.querySelector('.modal-body');
+                body.appendChild(title); body.appendChild(grid);
+            });
+        })();
+
+        // ---- Logo 3D (extrusion par couches) ----
+        (function () {
+            var stage = document.getElementById('logo3dStage');
+            if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var img = stage.querySelector('img');
+            var LAYERS = 22, GAP = 1.5, spin = 0, dragging = false, dragX = 0, boost = 0, mx = 0, my = 0;
+            for (var i = LAYERS; i >= 1; i--) {
+                var l = img.cloneNode(); l.src = 'img/logo-3d-flat.svg'; l.alt = ''; l.setAttribute('aria-hidden', 'true');
+                l.className = 'l3-back';
+                l.style.transform = 'translateZ(' + (-i * GAP) + 'px)';
+                l.style.filter = 'brightness(' + (0.86 + 0.1 * (1 - i / LAYERS)).toFixed(2) + ')';
+                stage.insertBefore(l, img);
+            }
+            img.className = 'l3-front';
+            window.addEventListener('mousemove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+            stage.addEventListener('click', function () { boost = 720; });
+            stage.addEventListener('pointerdown', function (e) { dragging = true; dragX = e.clientX; stage.setPointerCapture(e.pointerId); });
+            stage.addEventListener('pointermove', function (e) { if (dragging) { spin += (e.clientX - dragX) * 0.6; dragX = e.clientX; } });
+            stage.addEventListener('pointerup', function () { dragging = false; });
+            (function loop(t) {
+                if (boost > 0) { var d = Math.min(boost, 18); spin += d; boost -= d; }
+                stage.style.transform = 'rotateX(' + (-my * 28 + 8) + 'deg) rotateY(' + (mx * 50 + Math.sin(t / 1400) * 14 + spin) + 'deg)';
+                requestAnimationFrame(loop);
+            })(0);
+        })();
+
+        // ---- Révélation des parties au scroll ----
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.documentElement.classList.add('js-ready');
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('main section:not(#accueil) .title-img, main section:not(#accueil) .card, main section:not(#accueil) .box, main section:not(#accueil) .sk-card, main section:not(#accueil) .sk-lang, main section:not(#accueil) .sk-soft').forEach(function (el) {
+                el.classList.add('reveal'); io.observe(el);
+            });
+        })();
+
         // ---- Hamburger Menu Mobile ----
         (function () {
             function handleNavbarResize() {
