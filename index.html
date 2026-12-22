@@ -7,7 +7,10 @@
     <title>Portfolio - Eva Briffaut</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
     <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
+    <link rel="preload" as="image" href="img/eva.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -19,7 +22,7 @@
 <body>
     <header>
         <figure class="icon">
-            <img src="img/signature.svg" alt="petit logo">
+            <img decoding="async" src="img/signature.svg" alt="petit logo">
         </figure>
         <nav class="navbar is-flex is-justify-content-center mt-5" id="main-nav">
             <div class="card_navbar is-flex is-align-items-center px-5 py-4 mt-2" id="navbar-pill">
@@ -68,7 +71,7 @@
             <div class="container py-2">
                 <div class="is-flex is-justify-content-center">
                     <figure class="image signature-container">
-                        <img src="img/signature.svg" alt="Eva Briffaut Signature" />
+                        <img decoding="async" src="img/signature.svg" alt="Eva Briffaut Signature" />
                     </figure>
                 </div>
 
@@ -109,7 +112,7 @@
                     <div class="column is-5 is-offset-1">
                         <div class="profile-image-wrapper">
                             <figure class="image is-square">
-                                <img class="is-rounded profile-pic" src="./img/eva.svg" alt="Portrait de Eva" />
+                                <img decoding="async" class="is-rounded profile-pic" src="./img/eva.svg" alt="Portrait de Eva" />
                             </figure>
                             <div class="floating-badge">MMI 2</div>
                         </div>
@@ -121,7 +124,7 @@
 
         <section class="pt-6 mt-6" id="projets">
             <div class="mb-3 mt-3 has-text-centered">
-                <img src="img/projet.svg" alt="Mes Projets" class="projet-title-img">
+                <img loading="lazy" decoding="async" src="img/projet.svg" alt="Mes Projets" class="projet-title-img">
             </div>
 
             <div class="container px-4">
@@ -132,7 +135,7 @@
                             aria-label="Voir le projet SARIA">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/saria.svg" alt="SARIA">
+                                    <img loading="lazy" decoding="async" src="img/saria.svg" alt="SARIA">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -159,7 +162,7 @@
                             tabindex="0" aria-label="Voir le projet Mon Idéal Immobilier">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/MII.svg" alt="MII">
+                                    <img loading="lazy" decoding="async" src="img/MII.svg" alt="MII">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -188,7 +191,7 @@
                             aria-label="Voir le projet 8 Mars">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/8mars.svg" alt="8 Mars">
+                                    <img loading="lazy" decoding="async" src="img/8mars.svg" alt="8 Mars">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -214,7 +217,7 @@
                             aria-label="Voir le projet Dead Star">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/boc.svg" alt="Dead Star">
+                                    <img loading="lazy" decoding="async" src="img/boc.svg" alt="Dead Star">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -239,7 +242,7 @@
                             aria-label="Voir le projet whatyouwant">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/whatyouwant.svg" alt="What You Want">
+                                    <img loading="lazy" decoding="async" src="img/whatyouwant.svg" alt="What You Want">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -263,7 +266,7 @@
                             aria-label="Voir le projet Locfit">
                             <div class="card-image">
                                 <figure class="image">
-                                    <img src="img/locfitprez.svg" alt="Locfit">
+                                    <img loading="lazy" decoding="async" src="img/locfitprez.svg" alt="Locfit">
                                 </figure>
                             </div>
                             <div class="card-overlay">
@@ -294,13 +297,13 @@
 
         <section class="section pt-6 mt-6" id="formation">
             <div>
-                <img src="img/Formations.svg" alt="Mes Formations" class="title-img">
+                <img loading="lazy" decoding="async" src="img/Formations.svg" alt="Mes Formations" class="title-img">
             </div>
 
             <div class="container">
                 <div class="formation-row" data-aos="fade-up">
                     <div class="formation-image">
-                        <img src="img/bafa.svg" alt="BAFA" />
+                        <img loading="lazy" decoding="async" src="img/bafa.svg" alt="BAFA" />
                     </div>
                     <div class="formation-card">
                         <div class="card-inner">
@@ -322,7 +325,7 @@
 
                 <div class="formation-row reverse" data-aos="fade-up">
                     <div class="formation-image">
-                        <img src="img/iut.svg" alt="IUT Lannion" />
+                        <img loading="lazy" decoding="async" src="img/iut.svg" alt="IUT Lannion" />
                     </div>
                     <div class="formation-card mmi-highlight">
                         <div class="card-inner expandable">
@@ -346,7 +349,7 @@
 
                 <div class="formation-row" data-aos="fade-up">
                     <div class="formation-image">
-                        <img src="img/Psc1.svg" alt="PSC1" />
+                        <img loading="lazy" decoding="async" src="img/Psc1.svg" alt="PSC1" />
                     </div>
                     <div class="formation-card">
                         <div class="card-inner">
@@ -378,7 +381,7 @@
                         </div>
                     </div>
                     <div class="formation-image">
-                        <img src="img/lba.svg" alt="PSC1" />
+                        <img loading="lazy" decoding="async" src="img/lba.svg" alt="PSC1" />
                     </div>
                 </div>
             </div>
@@ -388,7 +391,7 @@
 
         <section id='experience' class="pt-6 mt-6" id="moi">
             <div>
-                <img src="img/experience.svg" alt="Mes Expériences" class="title-img">
+                <img loading="lazy" decoding="async" src="img/experience.svg" alt="Mes Expériences" class="title-img">
             </div>
             <div class="container mb-3">
                 <div class="columns is-multiline is-centered mt-3">
@@ -480,7 +483,7 @@
             <section class="section pt-3 mt-3" id="competences">
                 <div class="container">
                     <div class="has-text-centered">
-                        <img src="img/competences.svg" alt="Mes Compétences" class="title-img mb-3">
+                        <img loading="lazy" decoding="async" src="img/competences.svg" alt="Mes Compétences" class="title-img mb-3">
                     </div>
 
                     <!-- Compétences Carrousel Infini Manuel -->
@@ -703,7 +706,7 @@
 
         <section id="engagement" class="section pt-3 mt-3">
             <div class="has-text-centered">
-                <img src="img/engagement.svg" alt="Mes Compétences" class="title-img mb-3">
+                <img loading="lazy" decoding="async" src="img/engagement.svg" alt="Mes Compétences" class="title-img mb-3">
             </div>
             <div class="container mb-3">
                 <div class="columns is-multiline is-centered mt-3">
@@ -714,7 +717,7 @@
                             <div class="card-content">
                                 <div class="experience-header has-text-centered mb-5 pt-4">
                                     <div class="icon-floating-badge">
-                                        <img src="img/Stickers_Logo_MMI.png" alt="MMI Wave"
+                                        <img loading="lazy" decoding="async" src="img/Stickers_Logo_MMI.png" alt="MMI Wave"
                                             style="width:55px;height:55px;object-fit:contain;border-radius:12px;" />
                                     </div>
                                     <div class="mb-3">
@@ -777,7 +780,7 @@
         <section class="section pt-6 mt-6" id="mecontacter">
             <div class="container">
                 <div class="has-text-centered">
-                    <img src="img/contact.svg" alt="Mes Compétences" class="title-img mb-3">
+                    <img loading="lazy" decoding="async" src="img/contact.svg" alt="Mes Compétences" class="title-img mb-3">
                 </div>
                 <div class="has-text-centered mb-3 mt-3"></div>
                 <p class="is-size-5 has-text-grey mt-3" style="max-width:600px;margin:0 auto;">
@@ -790,7 +793,7 @@
 
                 <!-- Tuile photo -->
                 <div class="contact-bento-tile photo-tile">
-                    <img src="img/avatar.svg" alt="Eva Briffaut" class="contact-bento-avatar" />
+                    <img loading="lazy" decoding="async" src="img/avatar.svg" alt="Eva Briffaut" class="contact-bento-avatar" />
                     <div class="contact-bento-dispo">
                         <span class="dispo-dot"></span>
                         Disponible
@@ -853,7 +856,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-deadstar')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/deadstar.svg" alt="Dead Star" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/deadstar.svg" alt="Dead Star" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-palette"></i> Graphisme</span>
                 </div>
@@ -884,7 +887,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-locfit')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/locfit.svg" alt="Locfit" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/locfit.svg" alt="Locfit" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-code"></i> UX-UI/Développement Web</span>
                 </div>
@@ -915,7 +918,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-iuticarte')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/whatyouwantprez.svg" alt="what you want" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/whatyouwantprez.svg" alt="what you want" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-palette"></i> Graphisme</span>
                 </div>
@@ -943,7 +946,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-8mars')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/8marsPrez.svg" alt="8 Mars" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/8marsPrez.svg" alt="8 Mars" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-bullhorn"></i> Communication</span>
                 </div>
@@ -971,7 +974,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-mon-ideal-immobilier')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/MIIIdentite.svg" alt="MII" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/MIIIdentite.svg" alt="MII" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-magnifying-glass"></i> Analyse</span>
                 </div>
@@ -1005,7 +1008,7 @@
             <button class="modal-close-btn" onclick="closeModal('modal-saria')" aria-label="Fermer"><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="modal-hero">
-                <img src="img/sariaPrez.svg" alt="SARIA" class="modal-hero-img">
+                <img loading="lazy" decoding="async" src="img/sariaPrez.svg" alt="SARIA" class="modal-hero-img">
                 <div class="modal-hero-overlay">
                     <span class="modal-category-badge"><i class="fa-solid fa-film"></i> Audiovisuel</span>
                 </div>
